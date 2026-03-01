@@ -51,7 +51,7 @@ Once the container starts, you are automatically logged in as _rocm-user_. The l
 Before starting JupyterLab, activate the virtual Python environment:
 
 ```bash
-source .venv/bin/active
+source .venv/bin/activate
 ```
 
 The container uses [uv](https://docs.astral.sh/uv/) to manage and create the virtual environment.
