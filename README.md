@@ -37,7 +37,7 @@ docker run -it \
   --group-add video \
   --ipc=host \
   --shm-size 8G \
-  --mount type=bind,source=./rocm-user,target=/home/rocm-user/dockerx
+  --mount type=bind,source=./rocm-user,target=/home/rocm-user/dockerx \
   rocm-pytorch
 ```
 
