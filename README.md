@@ -7,11 +7,15 @@ This guide explains how to build a [Docker](https://www.docker.com/) image which
 Navigate to the _docker_ directory and execute the following command
 
 ```bash
-docker build --build-arg RENDER_GID=$(getent group render | cut -d: -f3) -t rocm-pytorch . 
+docker build --build-arg RENDER_GID=$(getent group render | cut -d: -f3) \
+             --build-arg UID=$(id -u) \
+             --build-arg GID=$(id -g) \
+             -t rocm-pytorch . 
 ```
 
 ### What this does:
-- Passes your system's _render_ group ID into the conainter (required for GPU access).
+- Passes your system's _render_ group ID into the container (required for GPU access).
+- Passes your system's current user ID (_UID_) and group ID (_GID_) into the container (and maps it with the rocm-user) to prevent permission conflicts when using bind mounts 
 - Builds the docker image.
 - Tags it as _rocm-pytorch_.
  
@@ -33,12 +37,14 @@ docker run -it \
   --group-add video \
   --ipc=host \
   --shm-size 8G \
+  --mount type=bind,source=./rocm-user,target=/home/rocm-user/dockerx
   rocm-pytorch
 ```
 
 :warning: Depending on your system configuration, you may need to prepend sudo to this command.
 
-Once the container starts, you are automatically logged in as _rocm-user_.
+Once the container starts, you are automatically logged in as _rocm-user_. The local _./rocm-user_ directory is mounted into the container at /home/rocm-user/dockerx.
+
 
 ## Activate the Python Environment
 
