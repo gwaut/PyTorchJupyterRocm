@@ -12,6 +12,7 @@ ARG ROCM_USER_HOME=/home/rocm-user
 RUN apt-get update && \
     apt-get -y install \
         wget && \
+        graphviz && \
     rm -rf /var/lib/apt/lists/*
 
 
